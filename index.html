@@ -348,7 +348,7 @@
   @keyframes fw{0%{opacity:0; transform:scale(.1);}12%{opacity:1;}60%{opacity:.9; transform:scale(1);}100%{opacity:0; transform:scale(1.18);}}
   svg .drift{animation:drift 40s ease-in-out infinite alternate;}
   @keyframes drift{from{transform:translateX(-26px);}to{transform:translateX(26px);}}
-  .scene svg:not(.on) *, .banner svg:not(.on) *, .skyline svg:not(.on) *, .lantern:not(.on), .lantern:not(.on) *{animation-play-state:paused !important;}
+  .scene svg:not(.on) *, .banner svg:not(.on) *, .proc svg:not(.on) *, .skyline svg:not(.on) *, .lantern:not(.on), .lantern:not(.on) *{animation-play-state:paused !important;}
 
   #couple{padding:64px 0 24px;}
   #couple h2{font-size:40px; white-space:nowrap;}
@@ -400,6 +400,42 @@
   @keyframes dnrip{0%{opacity:.9; transform:scale(.3);}100%{opacity:0; transform:scale(1.8);}}
   .rose-rain{position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden;}
   .rp{position:absolute; top:0; display:block; opacity:0; border-radius:80% 0 55% 50% / 55% 0 80% 50%; box-shadow:inset -2px -2px 4px rgba(60,0,20,.4), 0 2px 3px rgba(0,0,0,.15); will-change:transform;}
+  /* ===== new features ===== */
+  .henna-wrap{width:86%; margin:2px auto 14px;}
+  .henna-wrap svg{width:100%; height:auto; display:block; filter:drop-shadow(0 6px 8px rgba(80,40,20,.25));}
+  #hennaSvg .hp{fill:none; stroke:#6A2412; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 2; stroke-dashoffset:1;}
+  #hennaSvg.go .hp{animation:hdraw 1s ease forwards; animation-delay:var(--hd,0s);}
+  @keyframes hdraw{to{stroke-dashoffset:0;}}
+  #hennaSvg .hd{opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(0);}
+  #hennaSvg.go .hd{animation:hpop .6s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:var(--hd,0s);}
+  @keyframes hpop{to{opacity:1; transform:scale(1);}}
+  .proc{margin:6px 0 16px; border-radius:12px; overflow:hidden; border:1.5px solid var(--gold); box-shadow:0 6px 14px rgba(0,0,0,.22);}
+  .proc svg{display:block; width:100%; height:auto;}
+  .proc svg:not(.on) *{animation-play-state:paused !important;}
+  .mubarak{
+    position:absolute; left:0; right:0; top:10px; z-index:3; text-align:center; pointer-events:none;
+    font-family:'Pinyon Script', cursive; font-size:58px; line-height:1.1; padding:.1em .2em;
+    background:linear-gradient(180deg,#FFF3C4,#E7C46B 55%,#B8862E);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 0 10px rgba(255,214,120,.6));
+    opacity:0; transform:scale(.6);
+  }
+  .mubarak.show{animation:mub 1.6s cubic-bezier(.2,1.2,.3,1) 1.1s forwards;}
+  @keyframes mub{to{opacity:1; transform:scale(1);}}
+  .skyline{cursor:pointer;}
+  .live-badge{
+    display:inline-flex; align-items:center; gap:8px; margin:0 auto 12px; padding:7px 16px; border-radius:30px;
+    font-family:'Cinzel', serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+    background:linear-gradient(180deg,#F3DE9C,#C4983F); color:#2A1A06;
+    box-shadow:0 4px 10px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.4);
+  }
+  .live-badge.live{background:linear-gradient(180deg,#E8446A,#B01E45); color:#fff;}
+  .live-badge.past{background:rgba(196,152,63,.16); color:var(--gold-dark); box-shadow:inset 0 0 0 1px rgba(196,152,63,.5);}
+  .live-badge .pulse{width:8px; height:8px; border-radius:50%; background:#fff; animation:lp 1.2s ease-in-out infinite;}
+  @keyframes lp{0%,100%{opacity:.4; transform:scale(.8);}50%{opacity:1; transform:scale(1.25);}}
+  .cd-note{font-style:italic; font-size:22px; line-height:1.5; max-width:300px; margin:18px auto 0; text-wrap:balance;}
+  .tap-tip{font-style:italic; font-size:16px; opacity:.75; margin-top:16px; text-align:center; transition:opacity .6s ease;}
+  .tap-tip.done{opacity:0;}
   .confetti{position:absolute; width:7px; height:7px; border-radius:50%; pointer-events:none; z-index:7;}
 </style>
 </head>
@@ -478,6 +514,7 @@
         <h2 class="script">Usman &amp; Minahil</h2>
       </div>
       <div class="scene reveal"><svg id="coupleSvg" viewBox="0 0 320 440" role="img" aria-label="Illustration of the couple holding hands under a starlit sky"></svg></div>
+      <p class="tap-tip" id="coupleTip">Tap the couple to shower them with petals</p>
     </section>
 
     <!-- VERSE -->
@@ -524,13 +561,14 @@
     <!-- COUNTDOWN -->
     <section id="countdown" class="reveal">
       <svg class="orn" width="60" height="14" viewBox="0 0 60 14"><path d="M0 7 H22 M38 7 H60" stroke="#C4983F"/><path d="M30 1 L36 7 L30 13 L24 7Z" fill="#C4983F"/></svg>
-      <h2 class="script">Counting Down to Forever</h2>
-      <div class="clock">
+      <h2 class="script" id="cdTitle">Counting Down to Forever</h2>
+      <div class="clock" id="cdClock">
         <div class="cbox"><span class="cnum" id="cd-d">00</span><span class="clab">Days</span></div>
         <div class="cbox"><span class="cnum" id="cd-h">00</span><span class="clab">Hours</span></div>
         <div class="cbox"><span class="cnum" id="cd-m">00</span><span class="clab">Mins</span></div>
         <div class="cbox"><span class="cnum" id="cd-s">00</span><span class="clab">Secs</span></div>
       </div>
+      <p class="cd-note" id="cdNote" hidden></p>
     </section>
 
     <!-- EVENTS -->
@@ -544,8 +582,10 @@
         <article class="card reveal">
           <span class="tag">Day One · Tying the knot</span>
           <div class="banner tall"><svg id="bnMehndi" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+          <span class="live-badge" data-badge="0" hidden></span>
           <h3>Mehendi &amp; Nikkah</h3>
           <p class="quote">“Where two hearts become one”</p>
+          <div class="henna-wrap" id="hennaWrap"><svg id="hennaSvg" viewBox="0 0 260 166" role="img" aria-label="Hands decorated with henna"></svg></div>
           <div class="date">Monday, 15 March 2027</div>
           <div class="time">7:00 PM</div>
           <div class="venue">Royal Castle Marriage Hall</div>
@@ -558,8 +598,10 @@
         <article class="card reveal">
           <span class="tag">Day Two</span>
           <div class="banner"><svg id="bnBarat" viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+          <span class="live-badge" data-badge="1" hidden></span>
           <h3>Barat</h3>
           <p class="quote">“The wedding procession arrives”</p>
+          <div class="proc" id="procWrap"><svg id="procSvg" viewBox="0 0 300 96" aria-hidden="true"></svg></div>
           <div class="date">Tuesday, 16 March 2027</div>
           <div class="time">7:00 PM</div>
           <div class="venue">Le Grand Chalet Marquee</div>
@@ -572,6 +614,7 @@
         <article class="card reveal">
           <span class="tag">Day Three</span>
           <div class="banner"><svg id="bnWalima" viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+          <span class="live-badge" data-badge="2" hidden></span>
           <h3>Walima</h3>
           <p class="quote">“A celebration hosted with love”</p>
           <div class="date">Wednesday, 17 March 2027</div>
@@ -622,12 +665,12 @@
       </div>
     </section>
 
-    <div class="skyline" aria-hidden="true"><svg id="skySvg" viewBox="0 0 480 170" preserveAspectRatio="xMidYMax slice"></svg></div>
+    <div class="skyline" aria-hidden="true"><div class="mubarak" id="mubarak">Mubarak!</div><svg id="skySvg" viewBox="0 0 480 170" preserveAspectRatio="xMidYMax slice"></svg></div>
 
     <!-- CLOSING -->
     <section id="closing" class="reveal">
       <svg class="orn" width="60" height="14" viewBox="0 0 60 14"><path d="M0 7 H22 M38 7 H60" stroke="#C4983F"/><path d="M30 1 L36 7 L30 13 L24 7Z" fill="#C4983F"/></svg>
-      <p class="line">We can’t wait to celebrate with you!</p>
+      <p class="line" id="closeLine">We can’t wait to celebrate with you!</p>
       <div class="script big">Usman &amp; Minahil</div>
       <div class="hash">#UsmanWedsMinahil</div>
       <div class="actions">
@@ -880,20 +923,6 @@ document.querySelectorAll('[data-embed]').forEach(m=>{
   });
   lines.push('END:VCALENDAR');
   document.getElementById('icsLink').href='data:text/calendar;charset=utf-8,'+enc(lines.join('\r\n'));
-})();
-
-/* ---------- Countdown ---------- */
-(function(){
-  const t=new Date(CONFIG.nikkahStart).getTime();
-  const pad=n=>String(n).padStart(2,'0');
-  function tick(){
-    let d=Math.max(0,t-Date.now());
-    document.getElementById('cd-d').textContent=pad(Math.floor(d/864e5));
-    document.getElementById('cd-h').textContent=pad(Math.floor(d/36e5%24));
-    document.getElementById('cd-m').textContent=pad(Math.floor(d/6e4%60));
-    document.getElementById('cd-s').textContent=pad(Math.floor(d/1e3%60));
-  }
-  tick(); setInterval(tick,1000);
 })();
 
 /* ---------- Optional photo ---------- */
@@ -1476,6 +1505,7 @@ function buildSkyline(){
     el('ellipse',{cx:c[0],cy:c[1],rx:c[2],ry:6,fill:'#FFF3C4',opacity:.12},g);
     el('ellipse',{cx:c[0]+14,cy:c[1]-4,rx:c[2]*.6,ry:5,fill:'#FFF3C4',opacity:.12},g);
   });
+  el('g',{id:'fwLayer'},svg);
   mosque(svg,240,170,1.0,'#0A1A14',true);
   [[40,150],[440,150]].forEach(p=>{
     el('rect',{x:p[0]-1.2,y:p[1]-34,width:2.4,height:34,fill:'#0A1A14'},svg);
@@ -1513,7 +1543,7 @@ function buildLanterns(){
 function buildScenes(){
   buildCouple(); buildBanners(); buildSkyline(); buildLanterns();
   const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'120px'});
-  document.querySelectorAll('.scene svg,.banner svg,.skyline svg,.lantern').forEach(s=>io2.observe(s));
+  document.querySelectorAll('.scene svg,.banner svg,.skyline svg,.proc svg,.lantern').forEach(s=>io2.observe(s));
 }
 
 /* ---------- Optional gallery ---------- */
@@ -1548,10 +1578,268 @@ function rosePetalShower(){
   setTimeout(()=>{host.remove(); roseBusy=false;},11500);
 }
 
+
+/* ================= FEATURES: henna, procession, finale, live mode, petal-throw ================= */
+const HEART_D='M0 6 C-8 -2 -9 -8 -4.5 -9 C-2 -9.5 0 -7 0 -5 C0 -7 2 -9.5 4.5 -9 C9 -8 8 -2 0 6Z';
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 1. Self-drawing henna hands ---------- */
+function buildHenna(){
+  const svg=document.getElementById('hennaSvg'); if(!svg) return; svg.innerHTML='';
+  const defs=el('defs',{},svg);
+  lgrad(defs,'hSkin',[[0,'#F2CDA6'],[1,'#E0A97C']],{x1:0,y1:0,x2:1,y2:1});
+  lgrad(defs,'hGold',[[0,'#F8E7AE'],[.5,'#C4983F'],[1,'#8E6A22']]);
+  const fingers=[[32,24,14,62],[48,12,14,74],[64,20,14,66],[80,38,13,48]];
+  const thumbT='rotate(-24 30 118)';
+  function skinShapes(parent,outline){
+    const a=outline?{fill:'#C98F63',stroke:'#C98F63','stroke-width':2.6}:{fill:'url(#hSkin)'};
+    fingers.forEach(f=>el('rect',Object.assign({x:f[0],y:f[1],width:f[2],height:f[3],rx:f[2]/2},a),parent));
+    el('rect',Object.assign({x:30,y:70,width:62,height:74,rx:24},a),parent);
+    el('rect',Object.assign({x:42,y:128,width:38,height:28,rx:5},a),parent);
+    el('rect',Object.assign({x:14,y:86,width:15,height:40,rx:7.5,transform:thumbT},a),parent);
+  }
+  function hand(tx,mirror){
+    const g=el('g',{transform:mirror?`translate(${tx+120} 4) scale(-1 1)`:`translate(${tx} 4)`},svg);
+    skinShapes(g,true); skinShapes(g,false);
+    let k=0; const dl=()=>`--hd:${(k++*0.034).toFixed(3)}s`;
+    const P=(par,d,w)=>el('path',{d,pathLength:1,class:'hp','stroke-width':w||1.3,style:dl()},par);
+    const gm=el('g',{transform:'translate(61 106)'},g);
+    el('circle',{r:4,pathLength:1,class:'hp','stroke-width':1.3,style:dl()},gm);
+    for(let i=0;i<8;i++) el('path',{d:'M0 -6 C3 -9 3 -13 0 -15 C-3 -13 -3 -9 0 -6Z',pathLength:1,class:'hp','stroke-width':1.1,transform:`rotate(${i*45})`,style:dl()},gm);
+    el('circle',{r:17,pathLength:1,class:'hp','stroke-width':1.1,style:dl()},gm);
+    for(let i=0;i<12;i++) el('path',{d:'M0 -19 C3.4 -22 3.4 -26 0 -28 C-3.4 -26 -3.4 -22 0 -19Z',pathLength:1,class:'hp','stroke-width':1.1,transform:`rotate(${i*30})`,style:dl()},gm);
+    fingers.forEach(f=>{
+      const cx=f[0]+f[2]/2, top=f[1];
+      P(g,`M${cx} 80 L${cx} ${top+16}`,1.2);
+      for(let yy=76;yy>top+24;yy-=11) P(g,`M${cx} ${yy} C${cx-4.5} ${yy-3} ${cx-5} ${yy-6} ${cx} ${yy-9} C${cx+5} ${yy-6} ${cx+4.5} ${yy-3} ${cx} ${yy}Z`,1);
+      P(g,`M${cx} ${top+6} L${cx} ${top+12}`,6.5);
+    });
+    const gt=el('g',{transform:thumbT},g);
+    P(gt,'M21.5 122 L21.5 98',1.2);
+    for(let yy=116;yy>100;yy-=9) P(gt,`M21.5 ${yy} C17 ${yy-3} 16.5 ${yy-6} 21.5 ${yy-9} C26.5 ${yy-6} 26 ${yy-3} 21.5 ${yy}Z`,1);
+    P(gt,'M21.5 91.5 L21.5 96',6);
+    P(g,'M44 124 Q61 133 78 124',1.3); P(g,'M46 131 Q61 139 76 131',1.3);
+    [138,145,152].forEach(y=>el('rect',{x:38,y,width:44,height:4.6,rx:2.3,fill:'url(#hGold)',stroke:'#8E6A22','stroke-width':.4},g));
+    let dd=2.3;
+    const D=(x,y,r)=>el('circle',{cx:x,cy:y,r,class:'hd',fill:'#E7C46B',stroke:'#8E6A22','stroke-width':.35,style:`--hd:${(dd+=0.045).toFixed(3)}s`},g);
+    fingers.forEach(f=>D(f[0]+f[2]/2,f[1]-3.2,1.7));
+    for(let i=0;i<18;i++){ const a=i*Math.PI*2/18; D(61+Math.cos(a)*31.5,106+Math.sin(a)*31.5,1.1); }
+  }
+  hand(6,false); hand(134,true);
+  const hio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ svg.classList.add('go'); hio.disconnect(); } }),{threshold:.5});
+  hio.observe(svg);
+}
+
+/* ---------- 2. Barat procession, driven by scroll ---------- */
+function buildProcession(){
+  const svg=document.getElementById('procSvg'); if(!svg) return; svg.innerHTML='';
+  const d=el('defs',{},svg);
+  lgrad(d,'pBg',[[0,'#2A0F35'],[.55,'#B04A3A'],[1,'#EDAA52']]);
+  lgrad(d,'pRoad',[[0,'#2B1A12'],[1,'#120905']]);
+  el('rect',{width:300,height:96,fill:'url(#pBg)'},svg);
+  starsIn(svg,16,6,4,294,38);
+  el('path',{d:'M0 72 C30 62 52 74 92 67 C132 60 162 72 202 65 C242 58 272 70 300 63 L300 88 L0 88Z',fill:'#2C1416',opacity:.6},svg);
+  el('rect',{y:84,width:300,height:12,fill:'url(#pRoad)'},svg);
+  el('line',{x1:0,y1:90.5,x2:300,y2:90.5,stroke:'#E7C46B','stroke-width':1.2,'stroke-dasharray':'8 8',opacity:.7},svg);
+  const grp=el('g',{transform:'translate(-150 0)'},svg);
+  dancer(grp,{x:98,gy:85,s:.8,kind:'dhol',d:.1,du:.6});
+  dancer(grp,{x:128,gy:85,s:.78,kind:'man',d:.4,du:.9});
+  dancer(grp,{x:-64,gy:85,s:.78,kind:'lady',d:.2,du:.9});
+  dancer(grp,{x:-94,gy:85,s:.8,kind:'jump',d:.6,du:.6});
+
+  const hz=el('g',{transform:'translate(0 85) scale(.7)'},grp);
+  const WHITE='#F6F0E4', GREY='#D9CFBB', DARK='#3A2A22';
+  const legs=[];
+  const leg=(hx,phase,col)=>{
+    const lg=el('g',{},hz);
+    el('line',{x1:hx,y1:-24,x2:hx,y2:-4,stroke:col,'stroke-width':5.4,'stroke-linecap':'round'},lg);
+    el('rect',{x:hx-3.2,y:-4.5,width:6.4,height:4.6,rx:1.4,fill:DARK},lg);
+    legs.push({el:lg,hx,phase});
+  };
+  leg(9,Math.PI,GREY); leg(-23,0,GREY);
+  const tail=el('g',{},hz);
+  el('path',{d:'M-26 -38 C-38 -34 -42 -20 -38 -6',fill:'none',stroke:DARK,'stroke-width':6,'stroke-linecap':'round'},tail);
+  el('ellipse',{cx:0,cy:-34,rx:27,ry:13,fill:WHITE,stroke:GREY,'stroke-width':.8},hz);
+  el('path',{d:'M14 -40 C20 -52 24 -60 30 -68 L42 -63 C36 -56 32 -46 28 -34Z',fill:WHITE},hz);
+  el('path',{d:'M32 -70 C36 -78 46 -78 52 -72 L62 -60 C64 -57 61 -54 58 -55 L48 -57 C42 -58 36 -63 32 -70Z',fill:WHITE,stroke:GREY,'stroke-width':.6},hz);
+  el('path',{d:'M37 -76 L39 -85 L43 -77Z',fill:WHITE},hz);
+  el('circle',{cx:47,cy:-69,r:1.3,fill:DARK},hz);
+  el('path',{d:'M30 -70 C22 -62 18 -52 14 -42',fill:'none',stroke:DARK,'stroke-width':5,'stroke-linecap':'round'},hz);
+  el('path',{d:'M36 -71 L54 -60',stroke:'#E7C46B','stroke-width':1.3},hz);
+  for(let i=0;i<6;i++){ const t=i/5; el('circle',{cx:16+t*14,cy:-42-t*24,r:2.3,fill:i%2?'#F5A623':'#E8731C'},hz); }
+  leg(18,0,WHITE); leg(-15,Math.PI,WHITE);
+  el('path',{d:'M-15 -46 L14 -46 L16 -26 L-17 -26Z',fill:'#7A1626',stroke:'#E7C46B','stroke-width':1.4},hz);
+  for(let x=-14;x<=14;x+=4.6) el('line',{x1:x,y1:-26,x2:x,y2:-21,stroke:'#E7C46B','stroke-width':1.2},hz);
+  for(let x=-10;x<=10;x+=7) el('circle',{cx:x,cy:-37,r:1.5,fill:'#E7C46B'},hz);
+  el('path',{d:'M1 -46 L4 -26',stroke:'#F1E6CF','stroke-width':6,'stroke-linecap':'round'},hz);
+  el('ellipse',{cx:5,cy:-24,rx:4.6,ry:2,fill:'#C79A45'},hz);
+  el('path',{d:'M-9 -46 L9 -46 L7 -74 L-7 -74Z',fill:'#F3E8D0'},hz);
+  el('path',{d:'M-7 -74 L-3 -74 L-4 -52 L-8 -52Z',fill:'#7A1626'},hz);
+  el('path',{d:'M6 -72 L17 -57',stroke:'#F3E8D0','stroke-width':5,'stroke-linecap':'round'},hz);
+  el('circle',{cx:18,cy:-56,r:2.8,fill:'#C89870'},hz);
+  el('circle',{cx:0,cy:-81,r:6.2,fill:'#C89870'},hz);
+  el('path',{d:'M-8 -84 C-9 -95 9 -95 8 -84 C5 -88 -5 -88 -8 -84Z',fill:'#7A1626'},hz);
+  el('path',{d:'M-8 -84 C-3 -87 3 -87 8 -84',fill:'none',stroke:'#E7C46B','stroke-width':1.6},hz);
+  el('path',{d:'M0 -92 C-2 -99 3 -104 7 -106 C6 -100 4 -96 2 -92Z',fill:'#F2E5C4'},hz);
+  for(let x=-7;x<=7;x+=3.5){
+    for(let y=-82;y<-72;y+=3.2) el('circle',{cx:x,cy:y,r:1.05,fill:'#FFFFFF',opacity:.95},hz);
+    el('line',{x1:x,y1:-84,x2:x,y2:-72,stroke:'#E8DDBB','stroke-width':.35,opacity:.8},hz);
+  }
+  for(let k=0;k<2;k++) el('circle',{cx:14,cy:-46,r:30,fill:'none',stroke:'#F2D27A','stroke-width':1.4,class:'dn-rip',style:`animation-delay:${-k*.6}s`},hz);
+
+  const wrap=document.getElementById('procWrap');
+  let tick=false;
+  function update(){
+    const card=wrap.closest('.card'); if(!card) return;
+    const r=card.getBoundingClientRect(), vh=innerHeight;
+    const p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+    grp.setAttribute('transform',`translate(${(-150+p*600).toFixed(1)} 0)`);
+    const ph=p*120;
+    legs.forEach(L=>L.el.setAttribute('transform',`rotate(${(24*Math.sin(ph+L.phase)).toFixed(1)} ${L.hx} -24)`));
+    tail.setAttribute('transform',`rotate(${(9*Math.sin(ph*.8)).toFixed(1)} -26 -38)`);
+    hz.setAttribute('transform',`translate(0 ${(85-1.6*Math.abs(Math.sin(ph))).toFixed(2)}) scale(.7)`);
+  }
+  addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(()=>{ tick=false; update(); }); } },{passive:true});
+  addEventListener('resize',update);
+  update();
+}
+
+/* ---------- 3. Fireworks finale over the skyline ---------- */
+function skyBurst(layer,x,y,s,cols,delay){
+  const g=el('g',{transform:`translate(${x} ${y})`},layer);
+  const inner=el('g',{style:'transform-box:fill-box;transform-origin:center;opacity:0'},g);
+  const n=20;
+  for(let i=0;i<n;i++){
+    const a=i*2*Math.PI/n, c=cols[i%cols.length], r1=6*s, r2=(i%2?24:36)*s;
+    el('line',{x1:Math.cos(a)*r1,y1:Math.sin(a)*r1,x2:Math.cos(a)*r2,y2:Math.sin(a)*r2,stroke:c,'stroke-width':1.9,'stroke-linecap':'round'},inner);
+    el('circle',{cx:Math.cos(a)*(r2+5*s),cy:Math.sin(a)*(r2+5*s),r:1.9,fill:c},inner);
+  }
+  inner.animate([
+    {transform:'scale(.1)',opacity:0},
+    {opacity:1,offset:.12},
+    {transform:'scale(1)',opacity:.95,offset:.6},
+    {transform:'scale(1.2)',opacity:0}
+  ],{duration:2000,delay,fill:'forwards'}).onfinish=()=>g.remove();
+  const rk=el('circle',{cx:x,cy:y,r:2.3,fill:'#FFE9A8',opacity:0},layer);
+  rk.animate([{transform:'translateY(80px)',opacity:1},{transform:'translateY(0)',opacity:1,offset:.94},{transform:'translateY(0)',opacity:0}],
+    {duration:620,delay:Math.max(0,delay-620),easing:'ease-out'}).onfinish=()=>rk.remove();
+}
+let finaleBusy=false;
+function fireworksFinale(){
+  if(finaleBusy) return; finaleBusy=true;
+  const layer=document.getElementById('fwLayer'), mub=document.getElementById('mubarak');
+  if(mub){ mub.classList.remove('show'); void mub.offsetWidth; mub.classList.add('show'); }
+  const sets=[['#F2D27A','#FFF3C4','#F27C9B'],['#8FE0C0','#F2D27A','#FFFFFF'],['#F27C9B','#FFD1DC','#F2D27A'],['#FFB347','#FFE29A','#FF7F50']];
+  const spots=[[240,40,1.2],[130,52,1],[350,50,1],[190,26,.9],[300,30,.95],[100,34,.8],[385,36,.85],[240,64,1.1],[160,46,.9],[330,58,.9],[210,22,.8],[270,48,1]];
+  const n=REDUCE?3:spots.length;
+  for(let i=0;i<n;i++) skyBurst(layer,spots[i][0],spots[i][1],spots[i][2],sets[i%4],700+i*520);
+  setTimeout(()=>{ finaleBusy=false; },700+n*520+2300);
+}
+function initFinale(){
+  const sk=document.querySelector('.skyline'); if(!sk) return;
+  const fio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && !sk.dataset.played){ sk.dataset.played='1'; fireworksFinale(); } }),{threshold:.6});
+  fio.observe(sk);
+  sk.addEventListener('click',fireworksFinale);
+}
+
+/* ---------- 4. "Happening now" mode ---------- */
+const LIVE=(function(){
+  const q=new URLSearchParams(location.search).get('now');
+  const t=q?new Date(q).getTime():NaN;
+  const off=isNaN(t)?0:t-Date.now();
+  return {now:()=>Date.now()+off};
+})();
+function parseZ(s){ return new Date(s.replace(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/,'$1-$2-$3T$4:$5:$6Z')); }
+function initLive(){
+  const H5=5*36e5, DUR=5*36e5;
+  const EV=CONFIG.events.map((e,i)=>{
+    const st=parseZ(e.start).getTime(), sh=new Date(st+H5);
+    const day0=Date.UTC(sh.getUTCFullYear(),sh.getUTCMonth(),sh.getUTCDate())-H5;
+    return {i,name:e.title.split('—')[0].trim(),st,en:st+DUR,day0,venue:CONFIG.venues[e.venue].name};
+  });
+  const timeLabel=ms=>new Date(ms).toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'});
+  const title=document.getElementById('cdTitle'), clock=document.getElementById('cdClock'), note=document.getElementById('cdNote'), close=document.getElementById('closeLine');
+  const pad=n=>String(n).padStart(2,'0');
+  let target=null;
+  function refresh(){
+    const now=LIVE.now();
+    EV.forEach(e=>{
+      const b=document.querySelector(`[data-badge="${e.i}"]`); if(!b) return;
+      let st='';
+      if(now>=e.st && now<e.en) st='live'; else if(now>=e.day0 && now<e.st) st='today'; else if(now>=e.en) st='past';
+      if(b.dataset.state===st) return; b.dataset.state=st;
+      if(!st){ b.hidden=true; return; }
+      b.className='live-badge '+st; b.hidden=false;
+      b.innerHTML = st==='live' ? '<i class="pulse"></i>Happening now' : st==='today' ? 'Happening today · '+timeLabel(e.st) : 'Celebrated with love ✓';
+    });
+    const up=EV.find(e=>e.st>now), last=EV[EV.length-1];
+    let mode;
+    if(up){ mode='count'; target=up.st; title.textContent = up===EV[0] ? 'Counting Down to Forever' : 'Counting Down to the '+up.name; }
+    else if(now<last.en){ mode='now'; title.textContent='The celebrations are here!'; note.textContent='Join us now at '+last.venue+'.'; }
+    else { mode='done'; title.textContent='Thank you for celebrating with us'; note.textContent='Your presence and duas made our days beautiful. — Usman & Minahil'; }
+    clock.hidden = mode!=='count'; note.hidden = mode==='count';
+    if(close) close.textContent = mode==='done' ? 'Thank you for being part of our story!' : 'We can’t wait to celebrate with you!';
+  }
+  function tick(){
+    if(target!==null){
+      const d=Math.max(0,target-LIVE.now());
+      document.getElementById('cd-d').textContent=pad(Math.floor(d/864e5));
+      document.getElementById('cd-h').textContent=pad(Math.floor(d/36e5%24));
+      document.getElementById('cd-m').textContent=pad(Math.floor(d/6e4%60));
+      document.getElementById('cd-s').textContent=pad(Math.floor(d/1e3%60));
+    }
+  }
+  refresh(); tick();
+  setInterval(()=>{ refresh(); tick(); },1000);
+}
+
+/* ---------- 5. Throw petals at the couple ---------- */
+function throwPetals(scene,x,y){
+  const n=REDUCE?0:36, cols=['#E8446A','#C4284A','#F27C9B','#9E1B3B','#F6C5CF','#F2D27A'];
+  for(let i=0;i<n;i++){
+    const dx=(170-x)*RND(.3,1)+RND(-34,34), up=RND(40,110), land=RND(386,424)-y, r=RND(-360,360);
+    const p=el('ellipse',{cx:x,cy:y,rx:RND(2.6,4.4),ry:RND(1.6,2.8),fill:cols[i%cols.length],style:'transform-box:fill-box;transform-origin:center'},scene);
+    p.animate([
+      {transform:'translate(0px,0px) rotate(0deg)',opacity:1,easing:'cubic-bezier(.2,.6,.4,1)'},
+      {transform:`translate(${dx*.45}px,${-up}px) rotate(${r*.4}deg)`,opacity:1,offset:.3,easing:'cubic-bezier(.5,0,.85,.55)'},
+      {transform:`translate(${dx}px,${land}px) rotate(${r}deg)`,opacity:1,offset:.86,easing:'linear'},
+      {transform:`translate(${dx}px,${land}px) rotate(${r}deg)`,opacity:0}
+    ],{duration:RND(2300,3300),fill:'forwards'}).onfinish=()=>p.remove();
+  }
+}
+function heartBurst(scene){
+  const hc=['#F27C9B','#E24E72','#F6C5CF','#EBD59A'];
+  for(let i=0;i<12;i++){
+    const g=el('g',{transform:`translate(${RND(166,192)} ${RND(278,292)}) scale(${RND(.8,1.6)})`},scene);
+    const h=el('path',{d:HEART_D,fill:hc[i%4],style:'transform-box:fill-box;transform-origin:center;opacity:0'},g);
+    h.animate([
+      {transform:'translate(0px,0px) scale(.4)',opacity:0},
+      {opacity:1,offset:.15},
+      {transform:`translate(${RND(-46,46)}px,${-RND(70,140)}px) scale(1.25)`,opacity:0}
+    ],{duration:RND(1100,1800),delay:i*60,easing:'ease-out',fill:'forwards'}).onfinish=()=>g.remove();
+  }
+}
+function initCoupleTap(){
+  const svg=document.getElementById('coupleSvg'); if(!svg) return;
+  const scene=svg.querySelector('g[clip-path]'), tip=document.getElementById('coupleTip');
+  svg.style.cursor='pointer';
+  svg.addEventListener('click',e=>{
+    const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY;
+    const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    throwPetals(scene,p.x,p.y); heartBurst(scene);
+    if(tip) tip.classList.add('done');
+  });
+}
+
 /* ---------- Init ---------- */
 buildCover();
 buildArch();
 buildScenes();
+buildHenna();
+buildProcession();
+initCoupleTap();
+initFinale();
+initLive();
 </script>
 </body>
 </html>
