@@ -401,7 +401,7 @@
   .rose-rain{position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden;}
   .rp{position:absolute; top:0; display:block; opacity:0; border-radius:80% 0 55% 50% / 55% 0 80% 50%; box-shadow:inset -2px -2px 4px rgba(60,0,20,.4), 0 2px 3px rgba(0,0,0,.15); will-change:transform;}
   /* ===== new features ===== */
-  .henna-wrap{width:86%; margin:2px auto 14px;}
+  .henna-wrap{width:calc(100% + 24px); margin:2px -12px 14px;}
   .henna-wrap svg{width:100%; height:auto; display:block; filter:drop-shadow(0 6px 8px rgba(80,40,20,.25));}
   #hennaSvg .hp{fill:none; stroke:#6A2412; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 2; stroke-dashoffset:1;}
   #hennaSvg.go .hp{animation:hdraw 1s ease forwards; animation-delay:var(--hd,0s);}
@@ -409,6 +409,9 @@
   #hennaSvg .hd{opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(0);}
   #hennaSvg.go .hd{animation:hpop .6s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:var(--hd,0s);}
   @keyframes hpop{to{opacity:1; transform:scale(1);}}
+  #hennaSvg .wipe{transform-box:fill-box; transform:scaleX(0);}
+  #hennaSvg.go .wipe{animation:hwipe 1.9s cubic-bezier(.45,.05,.4,1) 2s forwards;}
+  @keyframes hwipe{to{transform:scaleX(1);}}
   .proc{margin:6px 0 16px; border-radius:12px; overflow:hidden; border:1.5px solid var(--gold); box-shadow:0 6px 14px rgba(0,0,0,.22);}
   .proc svg{display:block; width:100%; height:auto;}
   .proc svg:not(.on) *{animation-play-state:paused !important;}
@@ -585,7 +588,7 @@
           <span class="live-badge" data-badge="0" hidden></span>
           <h3>Mehendi &amp; Nikkah</h3>
           <p class="quote">“Where two hearts become one”</p>
-          <div class="henna-wrap" id="hennaWrap"><svg id="hennaSvg" viewBox="0 0 260 166" role="img" aria-label="Hands decorated with henna"></svg></div>
+          <div class="henna-wrap" id="hennaWrap"><svg id="hennaSvg" viewBox="0 0 260 166" role="img" aria-label="Hands decorated with henna, with the names Usman and Minahil written in Urdu"></svg></div>
           <div class="date">Monday, 15 March 2027</div>
           <div class="time">7:00 PM</div>
           <div class="venue">Royal Castle Marriage Hall</div>
@@ -1583,7 +1586,9 @@ function rosePetalShower(){
 const HEART_D='M0 6 C-8 -2 -9 -8 -4.5 -9 C-2 -9.5 0 -7 0 -5 C0 -7 2 -9.5 4.5 -9 C9 -8 8 -2 0 6Z';
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- 1. Self-drawing henna hands ---------- */
+const HENNA_NAMES={"usman": {"d": "M404 -119Q374 -149 353 -167Q332 -185 312 -200V-210Q319 -221 332 -237Q345 -253 360.5 -269.5Q376 -286 389 -299Q402 -312 408 -316H418Q459 -290 481.5 -269Q504 -248 504 -224Q504 -199 475.5 -171Q447 -143 412 -119Z M293 371Q211 371 157.5 345.5Q104 320 73.5 278Q43 236 30.5 185Q18 134 18 83Q18 -9 42.5 -112Q67 -215 123 -322L156 -310Q126 -239 114 -180.5Q102 -122 102 -75Q102 -18 118.5 22.5Q135 63 166 88Q197 113 240.5 124.5Q284 136 338 136Q395 136 443 124.5Q491 113 531.5 91.5Q572 70 604 41Q642 7 660.5 -25Q679 -57 685.5 -97Q692 -137 692 -194Q692 -213 691.5 -231.5Q691 -250 691 -269Q691 -322 698 -370Q705 -418 719.5 -466.5Q734 -515 755 -569L782 -563Q780 -549 777.5 -520.5Q775 -492 773.5 -457Q772 -422 771 -388Q771 -373 770.5 -358.5Q770 -344 770 -329Q769 -226 749.5 -125Q730 -24 692 65.5Q654 155 597.5 224Q541 293 465 332Q389 371 293 371Z M1137 0Q1055 0 1018 -55.5Q981 -111 981 -238Q981 -262 981.5 -286Q982 -310 983.5 -340.5Q985 -371 987 -413.5Q989 -456 992 -517Q996 -600 1003 -667.5Q1010 -735 1024.5 -795Q1039 -855 1066 -915L1092 -908Q1087 -885 1080.5 -836Q1074 -787 1068 -722.5Q1062 -658 1058 -585Q1054 -512 1054 -441Q1054 -385 1062 -344.5Q1070 -304 1086 -278.5Q1102 -253 1127 -240.5Q1152 -228 1186 -228Q1210 -228 1220 -202.5Q1230 -177 1230 -131Q1230 -92 1219.5 -62.5Q1209 -33 1188.5 -16.5Q1168 0 1137 0Z M1137 0Q1118 0 1105 -23Q1092 -46 1092 -101Q1092 -144 1104 -172Q1116 -200 1137 -214Q1158 -228 1186 -228Q1251 -228 1295.5 -253Q1340 -278 1379 -327Q1413 -370 1440.5 -387Q1468 -404 1494 -404Q1521 -404 1554.5 -394Q1588 -384 1613 -367.5Q1638 -351 1638 -329Q1638 -308 1628 -283Q1618 -258 1601 -235Q1584 -212 1563 -197.5Q1542 -183 1521 -183Q1508 -183 1492.5 -189Q1477 -195 1458 -205Q1439 -216 1423.5 -221Q1408 -226 1394 -226Q1370 -226 1354 -209Q1338 -192 1312 -148Q1308 -140 1303 -132Q1298 -124 1293 -116Q1256 -55 1221.5 -27.5Q1187 0 1137 0Z M1482 -918Q1455 -944 1440 -957.5Q1425 -971 1415 -980Q1405 -989 1390 -999V-1009Q1398 -1021 1412 -1037.5Q1426 -1054 1442 -1070.5Q1458 -1087 1470.5 -1099.5Q1483 -1112 1488 -1115H1498Q1521 -1100 1537.5 -1086.5Q1554 -1073 1564 -1061Q1585 -1086 1606 -1106.5Q1627 -1127 1636 -1133H1646Q1691 -1105 1710.5 -1084.5Q1730 -1064 1730 -1041Q1730 -1016 1701.5 -988Q1673 -960 1638 -936H1630Q1609 -956 1595.5 -968.5Q1582 -981 1570 -991Q1548 -957 1490 -918ZM1554 -1101Q1540 -1115 1530 -1124.5Q1520 -1134 1508.5 -1144.5Q1497 -1155 1476 -1172V-1180Q1485 -1193 1501.5 -1211.5Q1518 -1230 1534 -1246Q1550 -1262 1559 -1268H1567Q1610 -1240 1625.5 -1223.5Q1641 -1207 1641 -1193Q1641 -1178 1623 -1156Q1605 -1134 1563 -1101Z M1578 -304Q1543 -304 1509 -311Q1475 -318 1453 -334Q1431 -350 1431 -376Q1431 -397 1439 -424.5Q1447 -452 1475 -503Q1506 -560 1542.5 -603.5Q1579 -647 1621 -672Q1663 -697 1707 -697Q1731 -697 1748.5 -688.5Q1766 -680 1782.5 -671.5Q1799 -663 1818 -663Q1832 -663 1845 -645.5Q1858 -628 1858 -583Q1858 -538 1839.5 -505.5Q1821 -473 1786 -473Q1754 -473 1733.5 -482Q1713 -491 1698 -502.5Q1683 -514 1666.5 -523Q1650 -532 1626 -532Q1595 -532 1568.5 -520.5Q1542 -509 1526.5 -490Q1511 -471 1511 -449Q1511 -421 1575 -396Q1607 -383 1622.5 -366Q1638 -349 1638 -329Q1638 -316 1619.5 -310Q1601 -304 1578 -304Z  M1786 -473Q1766 -473 1756 -493.5Q1746 -514 1746 -553Q1746 -609 1768 -636Q1790 -663 1820 -663Q1864 -663 1901 -676Q1938 -689 1959 -702Q1919 -719 1900 -745Q1881 -771 1881 -816Q1881 -897 1983 -1000Q2085 -1103 2175 -1103Q2196 -1103 2215 -1096Q2234 -1089 2246 -1075.5Q2258 -1062 2258 -1041Q2258 -1013 2244.5 -995.5Q2231 -978 2211 -970H2204Q2184 -990 2163 -1001Q2142 -1012 2119 -1012Q2070 -1012 2047 -986.5Q2024 -961 2024 -934Q2024 -890 2068 -866Q2090 -854 2112 -848Q2134 -842 2156 -842Q2173 -842 2185.5 -843.5Q2198 -845 2205 -849Q2210 -851 2222.5 -859Q2235 -867 2265.5 -888Q2296 -909 2354 -948L2368 -937Q2354 -905 2343 -884Q2332 -863 2319 -848Q2301 -826 2272 -804Q2232 -773 2204 -752Q2176 -731 2154.5 -715Q2133 -699 2111.5 -682.5Q2090 -666 2063 -644Q2046 -631 2024.5 -613.5Q2003 -596 1976 -574Q1952 -555 1931.5 -539.5Q1911 -524 1894 -512.5Q1877 -501 1861 -493Q1821 -473 1786 -473Z", "bbox": [18, -1268, 2368, 371]}, "minahil": {"d": "M287 371Q207 371 155 346.5Q103 322 73 282Q43 242 30.5 192.5Q18 143 18 94Q18 -14 48.5 -119.5Q79 -225 131 -322L164 -310Q139 -253 122.5 -192.5Q106 -132 106 -67Q106 -7 124.5 32Q143 71 175 94Q207 117 248.5 126.5Q290 136 337 136Q428 136 493.5 110Q559 84 601 45Q643 6 665 -32Q687 -70 699.5 -135.5Q712 -201 716 -295Q724 -470 728.5 -578.5Q733 -687 735.5 -740.5Q738 -794 739 -803L745 -874Q747 -891 751 -914Q755 -937 763.5 -967Q772 -997 785.5 -1036Q799 -1075 820 -1126L847 -1120Q840 -1090 834.5 -1040.5Q829 -991 824 -933.5Q819 -876 816 -821Q813 -766 811 -725.5Q809 -685 809 -670Q809 -620 823 -588Q837 -556 865.5 -540.5Q894 -525 935 -525Q959 -525 969 -499.5Q979 -474 979 -428Q979 -389 968.5 -359.5Q958 -330 937.5 -313.5Q917 -297 886 -297Q854 -297 830 -310.5Q806 -324 791 -350L790 -339Q782 -252 765.5 -170Q749 -88 723.5 -14.5Q698 59 663 122Q621 198 565 254Q509 310 440 340.5Q371 371 287 371Z M918 138Q881 138 859 112Q837 86 837 36Q837 2 846.5 -41.5Q856 -85 872.5 -130Q889 -175 909 -214L943 -205Q937 -190 931 -167Q925 -144 921 -118Q917 -92 917 -68Q917 -43 922.5 -26.5Q928 -10 941 -6L969 -64Q976 -68 984 -68Q1010 -68 1019.5 -47.5Q1029 -27 1029 4Q1029 35 1016 66Q1003 97 978 117.5Q953 138 918 138Z  M886 -297Q865 -297 853 -321Q841 -345 841 -398Q841 -441 853 -469Q865 -497 886 -511Q907 -525 935 -525Q940 -525 944.5 -526Q949 -527 952 -528L991 -610Q998 -614 1008 -614Q1030 -614 1043 -598Q1056 -582 1062 -557.5Q1068 -533 1068 -507Q1068 -467 1055 -430.5Q1042 -394 1019 -365Q994 -334 959.5 -315.5Q925 -297 886 -297Z M1353 0Q1271 0 1234 -55.5Q1197 -111 1197 -238Q1197 -262 1197.5 -286Q1198 -310 1199.5 -340.5Q1201 -371 1203 -413.5Q1205 -456 1208 -517Q1212 -600 1219 -667.5Q1226 -735 1240.5 -795Q1255 -855 1282 -915L1308 -908Q1303 -885 1296.5 -836Q1290 -787 1284 -722.5Q1278 -658 1274 -585Q1270 -512 1270 -441Q1270 -385 1278 -344.5Q1286 -304 1302 -278.5Q1318 -253 1343 -240.5Q1368 -228 1402 -228Q1426 -228 1436 -202.5Q1446 -177 1446 -131Q1446 -92 1435.5 -62.5Q1425 -33 1404.5 -16.5Q1384 0 1353 0Z M1530 -536Q1503 -562 1488.5 -575.5Q1474 -589 1463.5 -598Q1453 -607 1438 -617V-627Q1445 -638 1458 -654Q1471 -670 1486.5 -686.5Q1502 -703 1515 -716Q1528 -729 1534 -733H1544Q1585 -707 1607.5 -686Q1630 -665 1630 -641Q1630 -616 1601.5 -588Q1573 -560 1538 -536Z M1353 0Q1334 0 1324.5 -15.5Q1315 -31 1312 -54.5Q1309 -78 1309 -101Q1309 -150 1322.5 -177.5Q1336 -205 1358 -216.5Q1380 -228 1403 -228Q1444 -228 1471.5 -247.5Q1499 -267 1521 -298L1538 -322Q1550 -339 1559.5 -347Q1569 -355 1584 -355Q1592 -355 1602.5 -352.5Q1613 -350 1624 -345Q1635 -340 1645 -337.5Q1655 -335 1664 -335Q1684 -335 1694 -315.5Q1704 -296 1704 -255Q1704 -200 1683.5 -172.5Q1663 -145 1630 -145Q1607 -145 1588 -155.5Q1569 -166 1543 -187Q1538 -191 1532 -191Q1526 -191 1516.5 -175.5Q1507 -160 1494 -128Q1481 -97 1466.5 -73Q1452 -49 1436 -33Q1420 -17 1399 -8.5Q1378 0 1353 0Z  M1630 -145Q1606 -145 1598 -170.5Q1590 -196 1590 -225Q1590 -281 1612 -308Q1634 -335 1664 -335Q1713 -335 1742.5 -344.5Q1772 -354 1797 -380Q1822 -406 1855 -455Q1872 -480 1888.5 -497.5Q1905 -515 1922 -526Q1939 -537 1956 -540Q1964 -556 1977 -575Q1990 -594 2005.5 -613Q2021 -632 2036 -647H2053Q2062 -621 2074.5 -597Q2087 -573 2103 -553Q2119 -533 2127 -515Q2135 -497 2135 -482Q2135 -461 2123.5 -434.5Q2112 -408 2093 -383.5Q2074 -359 2051 -343Q2028 -327 2006 -327Q1993 -327 1978 -332Q1963 -337 1946 -346Q1929 -355 1914 -359.5Q1899 -364 1888 -364Q1862 -364 1835 -337Q1808 -310 1779 -255Q1751 -200 1713.5 -172.5Q1676 -145 1630 -145Z", "bbox": [18, -1126, 2135, 371]}};
+
+/* ---------- 1. Self-drawing henna hands, with the names in Urdu ---------- */
 function buildHenna(){
   const svg=document.getElementById('hennaSvg'); if(!svg) return; svg.innerHTML='';
   const defs=el('defs',{},svg);
@@ -1598,16 +1603,17 @@ function buildHenna(){
     el('rect',Object.assign({x:42,y:128,width:38,height:28,rx:5},a),parent);
     el('rect',Object.assign({x:14,y:86,width:15,height:40,rx:7.5,transform:thumbT},a),parent);
   }
-  function hand(tx,mirror){
+  function hand(tx,mirror,nameKey,idx){
     const g=el('g',{transform:mirror?`translate(${tx+120} 4) scale(-1 1)`:`translate(${tx} 4)`},svg);
     skinShapes(g,true); skinShapes(g,false);
     let k=0; const dl=()=>`--hd:${(k++*0.034).toFixed(3)}s`;
     const P=(par,d,w)=>el('path',{d,pathLength:1,class:'hp','stroke-width':w||1.3,style:dl()},par);
-    const gm=el('g',{transform:'translate(61 106)'},g);
-    el('circle',{r:4,pathLength:1,class:'hp','stroke-width':1.3,style:dl()},gm);
-    for(let i=0;i<8;i++) el('path',{d:'M0 -6 C3 -9 3 -13 0 -15 C-3 -13 -3 -9 0 -6Z',pathLength:1,class:'hp','stroke-width':1.1,transform:`rotate(${i*45})`,style:dl()},gm);
-    el('circle',{r:17,pathLength:1,class:'hp','stroke-width':1.1,style:dl()},gm);
-    for(let i=0;i<12;i++) el('path',{d:'M0 -19 C3.4 -22 3.4 -26 0 -28 C-3.4 -26 -3.4 -22 0 -19Z',pathLength:1,class:'hp','stroke-width':1.1,transform:`rotate(${i*30})`,style:dl()},gm);
+    /* small mandala on the upper palm */
+    const gm=el('g',{transform:'translate(61 85) scale(.58)'},g);
+    el('circle',{r:4,pathLength:1,class:'hp','stroke-width':2.2,style:dl()},gm);
+    for(let i=0;i<8;i++) el('path',{d:'M0 -6 C3 -9 3 -13 0 -15 C-3 -13 -3 -9 0 -6Z',pathLength:1,class:'hp','stroke-width':1.9,transform:`rotate(${i*45})`,style:dl()},gm);
+    el('circle',{r:17,pathLength:1,class:'hp','stroke-width':1.9,style:dl()},gm);
+    for(let i=0;i<12;i++) el('path',{d:'M0 -19 C3.4 -22 3.4 -26 0 -28 C-3.4 -26 -3.4 -22 0 -19Z',pathLength:1,class:'hp','stroke-width':1.9,transform:`rotate(${i*30})`,style:dl()},gm);
     fingers.forEach(f=>{
       const cx=f[0]+f[2]/2, top=f[1];
       P(g,`M${cx} 80 L${cx} ${top+16}`,1.2);
@@ -1618,14 +1624,22 @@ function buildHenna(){
     P(gt,'M21.5 122 L21.5 98',1.2);
     for(let yy=116;yy>100;yy-=9) P(gt,`M21.5 ${yy} C17 ${yy-3} 16.5 ${yy-6} 21.5 ${yy-9} C26.5 ${yy-6} 26 ${yy-3} 21.5 ${yy}Z`,1);
     P(gt,'M21.5 91.5 L21.5 96',6);
-    P(g,'M44 124 Q61 133 78 124',1.3); P(g,'M46 131 Q61 139 76 131',1.3);
+    /* the name, written in Urdu with a right-to-left wipe */
+    const nm=HENNA_NAMES[nameKey], bb=nm.bbox, w=bb[2]-bb[0], h=bb[3]-bb[1];
+    const s=Math.min(54/w,31/h), cx=(bb[0]+bb[2])/2, cy=(bb[1]+bb[3])/2;
+    const m=el('mask',{id:'hnm'+idx,maskUnits:'userSpaceOnUse',x:22,y:100,width:80,height:50},defs);
+    el('rect',{class:'wipe',x:24,y:102,width:76,height:46,fill:'#fff',style:`transform-origin:${mirror?'0% 50%':'100% 50%'}`},m);
+    const wrap=el('g',{mask:`url(#hnm${idx})`},g);
+    const tg=el('g',{transform:`translate(61 123) scale(${mirror?-s:s} ${s}) translate(${-cx} ${-cy})`},wrap);
+    el('path',{d:nm.d,fill:'#5A1D0E',stroke:'#5A1D0E','stroke-width':16,'stroke-linejoin':'round'},tg);
+    /* bangles + finishing gold dots */
     [138,145,152].forEach(y=>el('rect',{x:38,y,width:44,height:4.6,rx:2.3,fill:'url(#hGold)',stroke:'#8E6A22','stroke-width':.4},g));
-    let dd=2.3;
+    let dd=3.9;
     const D=(x,y,r)=>el('circle',{cx:x,cy:y,r,class:'hd',fill:'#E7C46B',stroke:'#8E6A22','stroke-width':.35,style:`--hd:${(dd+=0.045).toFixed(3)}s`},g);
     fingers.forEach(f=>D(f[0]+f[2]/2,f[1]-3.2,1.7));
-    for(let i=0;i<18;i++){ const a=i*Math.PI*2/18; D(61+Math.cos(a)*31.5,106+Math.sin(a)*31.5,1.1); }
+    for(let i=0;i<14;i++){ const a=i*Math.PI*2/14; D(61+Math.cos(a)*19.5,85+Math.sin(a)*19.5,1); }
   }
-  hand(6,false); hand(134,true);
+  hand(6,false,'usman',0); hand(134,true,'minahil',1);
   const hio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ svg.classList.add('go'); hio.disconnect(); } }),{threshold:.5});
   hio.observe(svg);
 }
